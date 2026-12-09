@@ -7,7 +7,8 @@
 <meta name="description" content="Thực đơn À la carte 2026 của O'Nion Restaurant – 211 Hàng Bông, tầng 1 Soleil Boutique Hotel, Hoàn Kiếm, Hà Nội. Đặt bàn: 024 3719 1555.">
 <meta property="og:title" content="O'Nion Restaurant – Menu À la carte 2026">
 <meta property="og:description" content="Món Âu & hương vị Việt tại 211 Hàng Bông, Hà Nội. Đặt bàn: 024 3719 1555.">
-<meta property="og:image" content="img/mon-au.jpg">
+<meta property="og:url" content="https://onion-menu.onrender.com/">
+<meta property="og:image" content="https://onion-menu.onrender.com/img/mon-au-sq.jpg">
 <meta name="theme-color" content="#0a1f3f">
 <link rel="icon" type="image/png" href="onion-logo.png">
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
@@ -41,15 +42,25 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#efe9de;border-radius:12px;padding:4px;max-width:640px;margin:0 auto}
 .seg button{font:600 15px Montserrat,system-ui,sans-serif;border:0;border-radius:9px;min-height:40px;background:transparent;color:var(--muted);cursor:pointer}
 .seg button[aria-selected=true]{background:var(--navy);color:var(--gold-hi);box-shadow:0 2px 8px -4px rgba(10,31,63,.5)}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:640px;margin:0 auto}
+.chipbar{display:flex;align-items:center;gap:6px;max-width:640px;margin:0 auto}
+.chips{position:relative;flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;scroll-behavior:smooth;overscroll-behavior-x:contain}
 .chips::-webkit-scrollbar{display:none}
+.arr{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;place-items:center;padding:0}
+.arr svg{width:16px;height:16px}
+.arr:disabled{opacity:.3;cursor:default}
+@media(hover:hover) and (pointer:fine){.arr{display:grid}.chips{scrollbar-width:thin;scrollbar-color:#d8cdb9 transparent;padding-bottom:8px}.chips::-webkit-scrollbar{display:block;height:5px}.chips::-webkit-scrollbar-thumb{background:#d8cdb9;border-radius:9px}}
 .chip{flex:none;font:500 14px Montserrat,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap;cursor:pointer}
 .chip[aria-selected=true]{border-color:var(--gold);color:var(--navy);background:#fff8ea;font-weight:600}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{padding-block:16px 8px;touch-action:pan-y}
-.ban{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1000/620;background:#e9dfcf;margin-bottom:6px}
+.ban{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:#e9dfcf;margin-bottom:6px}
 .ban img{display:block;width:100%;height:100%;object-fit:cover}
-.ban h2{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(6,18,38,.82));color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,32px);line-height:1.1}
+.ban{cursor:pointer}
+.ban img{transition:transform .4s ease}
+@media(hover:hover){.ban:hover img{transform:scale(1.03)}}
+.hint{display:inline-flex;align-items:center;gap:4px;flex:none;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);font:600 13px Montserrat,system-ui,sans-serif;color:#fff;white-space:nowrap}
+.hint svg{width:16px;height:16px}
+.ban h2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:absolute;left:0;right:0;bottom:0;margin:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(6,18,38,.82));color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,32px);line-height:1.1}
 .plain{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,32px);line-height:1.1;color:var(--navy);margin:6px 0 4px}
 .count{font-size:13px;color:var(--muted);margin:8px 0 2px}
 .list{list-style:none;margin:0;padding:0}
@@ -92,7 +103,11 @@ main{padding-block:16px 8px;touch-action:pan-y}
     <button type="button" role="tab" id="g-food" data-g="food">Món ăn</button>
     <button type="button" role="tab" id="g-drink" data-g="drink">Đồ uống</button>
   </div>
-  <div class="chips" id="chips" role="tablist" aria-label="Mục"></div>
+  <div class="chipbar">
+    <button type="button" class="arr" id="prev" aria-label="Mục trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="chips" id="chips" role="tablist" aria-label="Mục"></div>
+    <button type="button" class="arr" id="nextc" aria-label="Mục sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
 </div>
 
 <main class="gut"><div class="wrap" id="view" aria-live="polite"></div></main>
@@ -166,7 +181,7 @@ main{padding-block:16px 8px;touch-action:pan-y}
     ["Pina Colada","","Bacardi, pineapple, coconut milk, lemon, sugar",189],
     ["Gin & Tonic","","Gin, tonic",170],
     ["Whisky & Coke","","Whisky, coke",170]]},
-  {id:"mocktail",g:"drink",t:"Mocktail",img:"mocktail-2",items:[
+  {id:"mocktail",g:"drink",t:"Mocktail",img:"mocktail",items:[
     ["Garden Spritz","","Strawberry, basil leaves, soda, lemon, sugar",135],
     ["Earl Grey Citrus Spritz","","Earl Grey tea, lemon juice, soda water",135],
     ["Tropico Fizz","","Pineapple, orange, lemon, grenadine syrup",135],
@@ -201,18 +216,28 @@ main{padding-block:16px 8px;touch-action:pan-y}
     cur=(i+S.length)%S.length;const s=S[cur];
     segs.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.g===s.g)));
     chips.innerHTML=S.map((x,j)=>x.g===s.g?`<button type="button" role="tab" class="chip" data-i="${j}" aria-selected="${j===cur}">${esc(x.t)}</button>`:"").join("");
-    const on=chips.querySelector('[aria-selected="true"]');if(on)chips.scrollLeft=on.offsetLeft-chips.clientWidth/2+on.clientWidth/2;
-    const head=s.img?`<div class="ban"><img src="img/${s.img}.jpg" alt="" width="1000" height="620"><h2>${esc(s.t)}</h2></div>`:`<h2 class="plain">${esc(s.t)}</h2>`;
+    const on=chips.querySelector('[aria-selected="true"]');if(on){const c=chips.getBoundingClientRect(),r=on.getBoundingClientRect();const t=chips.scrollLeft+(r.left-c.left)-(c.width-r.width)/2;chips.scrollTo({left:Math.max(0,t),behavior:"instant"});}
+    arrows();
+    const head=s.img?`<div class="ban" role="button" tabindex="0" aria-label="Xem các món ${esc(s.t)}"><img src="img/${s.img}-sq.jpg" alt="" width="1080" height="1080"><h2>${esc(s.t)}<span class="hint">Xem ${count(s)} món<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2></div>`:`<h2 class="plain">${esc(s.t)}</h2>`;
     let body="";
     if(s.items)body=`<ul class="list">${s.items.map(item).join("")}</ul>`;
     else body=s.groups.map(([g,its])=>`<p class="grp">${esc(g)}</p><ul class="list">${its.map(s.spirits?spirit:item).join("")}</ul>`).join("");
     const n=S[(cur+1)%S.length];
-    view.innerHTML=`<div class="fade">${head}<p class="count">${count(s)} món</p>${body}<button type="button" class="next" id="next"><span><small>Tiếp theo</small>${esc(n.t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="note">Giá tính theo VND, chưa gồm 5% phí phục vụ và thuế.</p></div>`;
+    view.innerHTML=`<div class="fade">${head}<p class="count" id="listtop">${count(s)} món</p>${body}<button type="button" class="next" id="next"><span><small>Tiếp theo</small>${esc(n.t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="note">Giá tính theo VND, chưa gồm 5% phí phục vụ và thuế.</p></div>`;
     document.getElementById("next").onclick=()=>go(cur+1);
+    const ban=view.querySelector(".ban");
+    if(ban){const toList=()=>{const nav=document.querySelector(".nav");const y=document.getElementById("listtop").getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8;window.scrollTo({top:y,behavior:"smooth"});};ban.onclick=toList;ban.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toList();}};}
     if(scroll){const nav=document.querySelector(".nav");const y=nav.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(document.body,'::before').height)||0);if(window.scrollY>y)window.scrollTo({top:y});}
   }
   function go(i){render(i,true);try{history.replaceState(null,"","#"+S[cur].id);}catch(e){}}
   chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)go(+b.dataset.i);});
+  const pv=document.getElementById("prev"),nx=document.getElementById("nextc");
+  function arrows(){pv.disabled=chips.scrollLeft<=2;nx.disabled=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-2;}
+  pv.addEventListener("click",()=>chips.scrollBy({left:-chips.clientWidth*0.7}));
+  nx.addEventListener("click",()=>chips.scrollBy({left:chips.clientWidth*0.7}));
+  chips.addEventListener("scroll",arrows,{passive:true});
+  chips.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&chips.scrollWidth>chips.clientWidth){e.preventDefault();chips.scrollLeft+=e.deltaY;}},{passive:false});
+  window.addEventListener("resize",arrows);
   segs.forEach(b=>b.addEventListener("click",()=>{const j=S.findIndex(x=>x.g===b.dataset.g);if(S[cur].g!==b.dataset.g)go(j);}));
   let sx=0,sy=0;
   view.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
