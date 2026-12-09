@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O'Nion Menu 2026</title>
+<meta name="description" content="Thực đơn À la carte 2026 của O'Nion Restaurant – 211 Hàng Bông, tầng 1 Soleil Boutique Hotel, Hoàn Kiếm, Hà Nội. Đặt bàn: 024 3719 1555.">
+<meta property="og:title" content="O'Nion Restaurant – Menu À la carte 2026">
+<meta property="og:description" content="Món Âu & hương vị Việt tại 211 Hàng Bông, Hà Nội. Đặt bàn: 024 3719 1555.">
+<meta property="og:image" content="img/mon-au.jpg">
+<meta name="theme-color" content="#0a1f3f">
+<link rel="icon" type="image/png" href="onion-logo.png">
+<style>img{max-width:100%}[hidden]{display:none!important}</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and refined: a hotel restaurant's menu used one-handed on a phone
+   IDEA the brand's livery, deep navy and brushed gold, as a pocket menu card you flip by section
+   PICTURE the gold O'Nion mark on navy; each section opens with its own dish photo
+   COLOUR navy #0a1f3f, gold #c9a35a / #ecd49a, ivory #fbf9f5, ink #14213a
+   TYPE Playfair Display for dish and section names (as in the printed menu) + Montserrat
+   LAYOUT compact navy header; sticky Món ăn/Đồ uống switch + section chips; one section shown at a time; fixed call/directions bar */
+:root{color-scheme:light;--navy:#0a1f3f;--navy2:#132d57;--gold:#c9a35a;--gold-hi:#ecd49a;--ivory:#fbf9f5;--line:#e9e3d8;--ink:#14213a;--muted:#5d6678;--soft:#8a7a5c}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--ivory);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+a{color:inherit}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto}
+.hero{background:radial-gradient(120% 100% at 50% 0%,var(--navy2) 0%,var(--navy) 65%);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:20px;text-align:center}
+.logo{margin:0;display:flex;justify-content:center}
+.logo img{display:block;width:min(170px,46vw);height:auto}
+.meta{margin:12px 0 0;font-size:13px;color:#c9d2e3;line-height:1.5}
+.meta b{color:#fff;font-weight:600}
+.web{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-decoration:none;font-size:13px;font-weight:500;color:#e6ebf4}
+.web img{width:22px;height:22px}
+.web svg{width:14px;height:14px;color:var(--gold)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(251,249,245,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:10px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ivory);z-index:6}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#efe9de;border-radius:12px;padding:4px;max-width:640px;margin:0 auto}
+.seg button{font:600 15px Montserrat,system-ui,sans-serif;border:0;border-radius:9px;min-height:40px;background:transparent;color:var(--muted);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--navy);color:var(--gold-hi);box-shadow:0 2px 8px -4px rgba(10,31,63,.5)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;max-width:640px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:500 14px Montserrat,system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);white-space:nowrap;cursor:pointer}
+.chip[aria-selected=true]{border-color:var(--gold);color:var(--navy);background:#fff8ea;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding-block:16px 8px;touch-action:pan-y}
+.ban{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1000/620;background:#e9dfcf;margin-bottom:6px}
+.ban img{display:block;width:100%;height:100%;object-fit:cover}
+.ban h2{position:absolute;left:0;right:0;bottom:0;margin:0;padding:40px 18px 14px;background:linear-gradient(transparent,rgba(6,18,38,.82));color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,32px);line-height:1.1}
+.plain{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,32px);line-height:1.1;color:var(--navy);margin:6px 0 4px}
+.count{font-size:13px;color:var(--muted);margin:8px 0 2px}
+.list{list-style:none;margin:0;padding:0}
+.it{padding:14px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:12px}
+.nm{flex:1;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:18px;line-height:1.25;color:var(--navy)}
+.pr{flex:none;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vn{margin:2px 0 0;font-size:14px;color:var(--ink)}
+.ds{margin:3px 0 0;font-size:13px;color:var(--soft);font-style:italic}
+.veg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid #9bb38a;color:#4f6b3e;font:600 11px Montserrat,system-ui,sans-serif;vertical-align:3px;font-style:normal}
+.grp{margin:18px 0 0;font-size:13px;font-weight:600;color:var(--soft)}
+.sb{display:flex;gap:12px;flex:none;font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb span{min-width:56px;text-align:right}
+.sb small{display:block;font-weight:500;font-size:11px;color:var(--muted)}
+.next{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;margin-top:18px;min-height:56px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 15px Montserrat,system-ui,sans-serif;cursor:pointer;text-align:left}
+.next small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.next svg{width:20px;height:20px;color:var(--gold);flex:none}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(10,31,63,.97);backdrop-filter:blur(10px);border-top:1px solid rgba(201,163,90,.3);padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:640px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.gold{background:linear-gradient(135deg,#b88a3e 0%,var(--gold-hi) 50%,#b88a3e 100%);color:var(--navy)}
+.btn.line{color:#fff;border:1.5px solid rgba(201,163,90,.8)}
+.fade{animation:fd .22s ease-out}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+@media(min-width:900px){.hero{padding-top:40px;padding-bottom:28px}}
+</style>
+
+</head>
+<body>
+<header class="hero gut">
+  <h1 class="logo"><img src="onion-logo.png" alt="O'Nion Restaurant" width="720" height="413"></h1>
+  <a class="web" href="https://soleilboutiquehotel.com/dining-and-wining"><img src="soleil-mark.png" alt="" width="128" height="127">Soleil Boutique Hotel<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<div class="nav gut">
+  <div class="seg" role="tablist" aria-label="Loại thực đơn">
+    <button type="button" role="tab" id="g-food" data-g="food">Món ăn</button>
+    <button type="button" role="tab" id="g-drink" data-g="drink">Đồ uống</button>
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="Mục"></div>
+</div>
+
+<main class="gut"><div class="wrap" id="view" aria-live="polite"></div></main>
+
+<div class="bar gut">
+  <div class="cta">
+    <a class="btn gold" href="tel:+842437191555"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg>024 3719 1555</a>
+    <a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Onion%20Restaurant%20Hanoi&amp;destination_place_id=ChIJnTQ7cAKrNTERRGzDQQL_VX8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>Chỉ đường</a>
+  </div>
+</div>
+
+<script>
+{
+  const S=[
+  {id:"khai-vi",g:"food",t:"Khai vị",img:"khai-vi",items:[
+    ["Shrimp and Green Mango Spring Rolls","Gỏi cuốn tôm xoài","Shrimp, Green Mango, Carrot, Fresh Herbs, Rice Paper",155],
+    ["Hanoi Fried Spring Rolls","Nem rán Hà Nội","Pork, Shiitake Mushrooms, Wood Ear Mushrooms, Vegetables",155],
+    ["Classic Tomato Bruschetta","Bánh mì nướng kiểu Ý","Toasted Bread, Garlic, Fresh Tomatoes, Olive Oil, Red Onion, Parsley",120,1],
+    ["Signature Bang Bang Chicken Bao","Bánh bao kẹp gà xé sốt Bang Bang","Steamed Bun, Slow-Cooked Chicken, Pickled Shallots, Parmesan Cheese",165],
+    ["Salmon and Avocado Tartare","Tartare bơ cá hồi","Salmon, Avocado, Olives, Citrus Dressing",175]]},
+  {id:"sup",g:"food",t:"Súp",img:"sup",items:[
+    ["Creamy Pumpkin Soup","Súp bí đỏ với kem tươi","Pumpkin, Fresh Cream, Crispy Croutons",140],
+    ["Chicken, Sweet Corn & Mushroom Soup","Súp gà ngô nấm","Chicken, Sweet Corn, Fresh Shiitake Mushrooms",140],
+    ["Tom Yum Goong Soup","Súp Tom Yum Goong","Tiger Shrimp, Wild Mushrooms, Galangal, Lemongrass, Chili, Kaffir Lime Leaves",155]]},
+  {id:"salad",g:"food",t:"Salad",img:"salad",items:[
+    ["Soleil Organic Garden Salad","Salad rau hữu cơ Soleil","Garden Greens, Vinaigrette Dressing",160,1],
+    ["Green Mango Salad with Chicken","Gỏi xoài xanh gà áp chảo","Green Mango, Pan-Seared Chicken, Fresh Herbs, Kumquat Fish Sauce Dressing",170],
+    ["Pomelo and Black Tiger Shrimp Salad","Gỏi bưởi tôm sú","Fresh Pomelo, Boiled Shrimp, Fresh Herbs, Kumquat Fish Sauce Dressing",180],
+    ["Classic Chicken Caesar Salad","Salad Caesar gà cổ điển","Romaine Lettuce, Sous Vide Chicken, Crispy Bacon, Croutons, Parmesan Cheese, Caesar Dressing",175],
+    ["Tropical Burrata Salad","Salad phô mai Burrata nhiệt đới","Burrata Cheese, Cherry Tomatoes, Cat Chu Mango, Passion Fruit Dressing",215]]},
+  {id:"mon-au",g:"food",t:"Món chính Âu",img:"mon-au",items:[
+    ["Grilled Australian Beef Tenderloin","Thăn nội bò Úc nướng","Australian Beef Tenderloin, Mashed Potatoes, Organic Vegetables, Red Wine Sauce / Wild Pepper Sauce",525],
+    ["Grilled Norwegian Salmon","Cá hồi Na Uy nướng","Norwegian Salmon, Mashed Potatoes, Organic Vegetables, Passion Fruit Sauce / Orange Sauce",450],
+    ["Spaghetti Bolognese","Mì Ý sốt bò bằm","Spaghetti, Minced Beef, Tomato, Carrot, Onion, Red Wine, Parmesan Cheese",210],
+    ["Spaghetti Carbonara","Mì Ý sốt kem thịt xông khói","Spaghetti, Crispy Bacon, Onion, Cream, Mushrooms, Egg, Parmesan Cheese",210]]},
+  {id:"mon-viet",g:"food",t:"Hương vị Việt",img:"mon-viet",items:[
+    ["Five-Spice Grilled Chicken","Gà nướng ngũ vị","Five-Spice Marinated Chicken, Steamed Rice, Seasonal Vegetables",250],
+    ["Hanoi Turmeric Grilled Fish","Chả cá Hà Nội","Turmeric Catfish, Dill, Scallions, Rice Vermicelli, Roasted Peanuts, Fresh Herbs",275],
+    ["Traditional Bun Cha Hanoi Signature","Bún chả Hà Nội truyền thống","Grilled Pork Belly, Minced Pork Patties, Phu Do Rice Vermicelli, Pickled Papaya, Fresh Herbs",225],
+    ["Sizzling Tender Beef with Ly Son Garlic","Bò cháy tỏi bản gang","Tender Beef, Ly Son Garlic",310],
+    ["Traditional Vietnamese Pho (Beef or Chicken)","Phở bò hoặc gà","Rice Noodles, Beef or Chicken, Aromatic Broth, Scallions, Fresh Herbs",165],
+    ["Wok-Fried Pho (Beef or Chicken)","Phở xào bò hoặc gà","Stir-Fried Flat Rice Noodles, Beef or Chicken, Seasonal Greens",185],
+    ["Shrimp and Pineapple Fried Rice","Cơm rang tôm dứa","Jasmine Rice, Fresh Shrimp, Pineapple, Scallions",210],
+    ["Vegetarian Fried Rice","Cơm rang chay","Jasmine Rice, Seasonal Vegetables",145,1]]},
+  {id:"mon-nhe",g:"food",t:"Món nhẹ & Sandwich",img:"mon-nhe",items:[
+    ["Classic Beef Burger","Burger bò cổ điển","Beef Patty, Burger Bun, Tomato, Pickles, Fried Egg, Cheese",220],
+    ["Onion Club Sandwich","Bánh mì kẹp Club Sandwich","Toasted Bread, Chicken Breast, Crispy Bacon, Fried Egg, Tomato, Cucumber",185],
+    ["Beef Nachos","Bánh Nachos bò phô mai","Tortilla Chips, Minced Beef, Tomato, Melted Cheese",190],
+    ["Crispy Chicken Nuggets","Gà viên chiên giòn","Breaded Chicken Breast, Dipping Sauce",165],
+    ["French Fries","Khoai tây chiên","Crispy Potato Sticks, Sea Salt",95,1],
+    ["Assorted Olives","Ô liu tổng hợp","Green Olives, Black Olives",105,1],
+    ["Cold Cuts and Cheese Platter","Đĩa thịt nguội và phô mai tổng hợp","Camembert, Mozzarella, Cheddar, Salami, Cured Pork, Ham, Green & Black Olives, Apple",420]]},
+  {id:"trang-mieng",g:"food",t:"Tráng miệng",img:"trang-mieng",items:[
+    ["Seasonal Fresh Fruit Platter","Hoa quả theo mùa","Assorted Local Seasonal Fruits",165,1],
+    ["Chocolate Pistachio Lava Cake with Ice Cream","Bánh sô-cô-la tan chảy hạt dẻ cười kèm kem","Dark Chocolate, Pistachio, Ice Cream",165],
+    ["Green Sticky Rice with Cat Chu Mango","Xôi cốm làng Vòng xoài cát chu","Vong Village Young Green Sticky Rice, Cat Chu Mango, Coconut Milk",155,1],
+    ["Bananas Flambé with Vanilla Ice Cream","Chuối đốt rượu kèm kem vani","Caramelized Bananas, Liqueur, Vanilla Ice Cream",155]]},
+  {id:"cocktail",g:"drink",t:"Cocktail",img:"cocktail",items:[
+    ["Kem Trang Tien (Signature)","","Bacardi, Malibu, Trang Tien ice cream, vanilla",215],
+    ["Blue Cloud","","Gin, blue curaçao, lemon, sugar, egg white",215],
+    ["Emerald Horizon","","Midori, vodka, Cointreau, lemon, pineapple, sugar",215],
+    ["Golden Hour Sour","","Whisky, Cointreau, lemon, sugar",215],
+    ["Sunset Colada","","Aperol, Malibu, coconut cream, pineapple, lemon, sugar",215],
+    ["Cosmopolitan","","Vodka, Cointreau, cranberry, lemon, sugar",215],
+    ["Holy Basil","","Bacardi, Malibu, pineapple, basil",199],
+    ["Rose Rosy","","Bombay gin, cranberry, rose, strawberry",199],
+    ["What the Fig?","","Jim Beam, amaretto, fig, honey",199],
+    ["Kungfu Pandan","","Bacardi, limoncello, pandan extract, vanilla",199],
+    ["Margarita","","Tequila, Cointreau, lemon, sugar",199],
+    ["Mojito","","Bacardi, sugar, lemon, mint leaves, soda",189],
+    ["Pina Colada","","Bacardi, pineapple, coconut milk, lemon, sugar",189],
+    ["Gin & Tonic","","Gin, tonic",170],
+    ["Whisky & Coke","","Whisky, coke",170]]},
+  {id:"mocktail",g:"drink",t:"Mocktail",img:"mocktail-2",items:[
+    ["Garden Spritz","","Strawberry, basil leaves, soda, lemon, sugar",135],
+    ["Earl Grey Citrus Spritz","","Earl Grey tea, lemon juice, soda water",135],
+    ["Tropico Fizz","","Pineapple, orange, lemon, grenadine syrup",135],
+    ["Berry Sunrise","","Cranberry, pineapple, orange, lemon, grenadine",135],
+    ["Virgin Colada","","Pineapple, coconut milk, lemon, sugar",120],
+    ["Virgin Mojito","","Lime, mint, club soda, simple syrup",120],
+    ["Virgin Margarita","","Lime, lemon, orange, simple syrup, salt",120]]},
+  {id:"nuoc-ep",g:"drink",t:"Nước ép & Sinh tố",groups:[
+    ["Nước ép",[["Mango","Nước ép xoài","",90],["Passion","Nước chanh leo","",90],["Watermelon","Nước ép dưa hấu","",90],["Pineapple","Nước ép dứa","",90],["Lemon","Nước chanh","",70],["Orange","Nước ép cam","",90],["Mango-Passion","Nước ép xoài & chanh leo","",110],["Hot Hot Summer","Nước ép cam, dứa, cà rốt","",110]]],
+    ["Sinh tố",[["Mango","Sinh tố xoài","",125],["Passion","Sinh tố chanh leo","",125],["Pineapple","Sinh tố dứa","",125],["Kumquat","Sinh tố quất","",125]]]]},
+  {id:"tra-ca-phe",g:"drink",t:"Trà & Cà phê",groups:[
+    ["Trà & Cà phê",[["Coffee","Cà phê đen","",80],["Coffee with Milk","Cà phê sữa","",80],["Egg Coffee","Cà phê trứng","Black coffee, egg, chocolate powder",100],["Irish Coffee","Cà phê Irish","Whisky, coffee, fresh milk cream, sugar",160],["Earl Grey Tea (Pot)","Trà Bá Tước Earl Grey (ấm)","",80],["Jasmine Tea (Pot)","Trà nhài (ấm)","",80],["Ginger Honey Tea","Trà gừng mật ong","",80],["Chocolate (Hot / Iced)","Chocolate nóng / đá","",100]]],
+    ["Nước ngọt & nước khoáng",[["Coke","","",50],["Diet Coke","","",50],["Tonic","","",50],["Soda","","",50],["Sprite","","",50],["Acqua Panna (750ml)","","",150],["S.Pellegrino (750ml)","","",150]]]]},
+  {id:"bia-ruou",g:"drink",t:"Bia & Rượu",spirits:true,groups:[
+    ["Bia",[["Hanoi Premium",70],["Tiger Crystal",70],["Saigon Premium",70]]],
+    ["Gin",[["Bombay Sapphire",130,1520],["Gordon's Gin",120,1250]]],
+    ["Tequila",[["Jose Cuervo",120,1350],["Pineapple",120,1080]]],
+    ["Rum",[["Bacardi Light",120,1080],["Bacardi Gold",120,1210]]],
+    ["Vodka",[["Smirnoff",130,1030],["Grey Goose",210,2350]]],
+    ["Liqueur",[["Cointreau",120,1150],["Kahlua",210,2350],["Baileys",120,1150],["Malibu",120,1150]]],
+    ["Whiskey",[["Jim Beam",170,1350],["Chivas 12",160,1300],["Johnnie Walker Red Label",160,1300],["Ballantine's Finest",170,1350]]]]}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const k=n=>(n*1000).toLocaleString("vi-VN");
+  const item=([nm,vn,ds,p,v])=>`<li class="it"><div class="row"><span class="nm">${esc(nm)}${v?'<span class="veg">Chay</span>':''}</span><span class="pr">${k(p)}</span></div>${vn?`<p class="vn">${esc(vn)}</p>`:''}${ds?`<p class="ds">${esc(ds)}</p>`:''}</li>`;
+  const spirit=([nm,a,b])=>`<li class="it"><div class="row"><span class="nm">${esc(nm)}</span>${b?`<span class="sb"><span><small>Shot</small>${k(a)}</span><span><small>Chai</small>${k(b)}</span></span>`:`<span class="pr">${k(a)}</span>`}</div></li>`;
+  const view=document.getElementById("view"),chips=document.getElementById("chips");
+  const segs=[...document.querySelectorAll(".seg button")];
+  let cur=0;
+  const count=s=>s.items?s.items.length:s.groups.reduce((n,g)=>n+g[1].length,0);
+  function render(i,scroll){
+    cur=(i+S.length)%S.length;const s=S[cur];
+    segs.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.g===s.g)));
+    chips.innerHTML=S.map((x,j)=>x.g===s.g?`<button type="button" role="tab" class="chip" data-i="${j}" aria-selected="${j===cur}">${esc(x.t)}</button>`:"").join("");
+    const on=chips.querySelector('[aria-selected="true"]');if(on)chips.scrollLeft=on.offsetLeft-chips.clientWidth/2+on.clientWidth/2;
+    const head=s.img?`<div class="ban"><img src="img/${s.img}.jpg" alt="" width="1000" height="620"><h2>${esc(s.t)}</h2></div>`:`<h2 class="plain">${esc(s.t)}</h2>`;
+    let body="";
+    if(s.items)body=`<ul class="list">${s.items.map(item).join("")}</ul>`;
+    else body=s.groups.map(([g,its])=>`<p class="grp">${esc(g)}</p><ul class="list">${its.map(s.spirits?spirit:item).join("")}</ul>`).join("");
+    const n=S[(cur+1)%S.length];
+    view.innerHTML=`<div class="fade">${head}<p class="count">${count(s)} món</p>${body}<button type="button" class="next" id="next"><span><small>Tiếp theo</small>${esc(n.t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="note">Giá tính theo VND, chưa gồm 5% phí phục vụ và thuế.</p></div>`;
+    document.getElementById("next").onclick=()=>go(cur+1);
+    if(scroll){const nav=document.querySelector(".nav");const y=nav.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(document.body,'::before').height)||0);if(window.scrollY>y)window.scrollTo({top:y});}
+  }
+  function go(i){render(i,true);try{history.replaceState(null,"","#"+S[cur].id);}catch(e){}}
+  chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)go(+b.dataset.i);});
+  segs.forEach(b=>b.addEventListener("click",()=>{const j=S.findIndex(x=>x.g===b.dataset.g);if(S[cur].g!==b.dataset.g)go(j);}));
+  let sx=0,sy=0;
+  view.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  view.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));},{passive:true});
+  const start=S.findIndex(x=>x.id===location.hash.slice(1));
+  render(start>=0?start:0,false);
+  window.addEventListener("hashchange",()=>{const j=S.findIndex(x=>x.id===location.hash.slice(1));if(j>=0&&j!==cur)render(j,true);});
+}
+</script>
+
+</body>
+</html>
