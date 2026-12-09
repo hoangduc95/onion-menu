@@ -227,7 +227,7 @@ main{padding-block:16px 8px;touch-action:pan-y}
     document.getElementById("next").onclick=()=>go(cur+1);
     const ban=view.querySelector(".ban");
     if(ban){const toList=()=>{const nav=document.querySelector(".nav");const y=document.getElementById("listtop").getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8;window.scrollTo({top:y,behavior:"smooth"});};ban.onclick=toList;ban.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toList();}};}
-    if(scroll){const nav=document.querySelector(".nav");const y=nav.getBoundingClientRect().top+window.scrollY-(parseFloat(getComputedStyle(document.body,'::before').height)||0);if(window.scrollY>y)window.scrollTo({top:y});}
+    if(scroll){const hero=document.querySelector(".hero");const y=Math.round(hero.getBoundingClientRect().bottom+window.scrollY);if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:"smooth"});}
   }
   function go(i){render(i,true);try{history.replaceState(null,"","#"+S[cur].id);}catch(e){}}
   chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)go(+b.dataset.i);});
