@@ -228,7 +228,7 @@ main{padding-block:16px 8px;touch-action:pan-y}
     arrows();
     const head=s.img?`<div class="ban" role="button" tabindex="0" aria-label="Xem các món ${esc(s.t)}"><img src="img/${s.img}-sq.jpg" alt="" width="1080" height="1080"><h2>${esc(s.t)}<span class="hint">Xem ${count(s)} món<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2></div>`:`<h2 class="plain">${esc(s.t)}</h2>`;
     let body="";
-    if(s.items)body=`<ul class="list">${s.items.map(it=>item(it,s.img)).join("")}</ul>`;
+    if(s.items)body=`<ul class="list">${[...s.items].sort((a,b)=>(b[5]?1:0)-(a[5]?1:0)).map(it=>item(it,s.img)).join("")}</ul>`;
     else body=s.groups.map(([g,its])=>`<p class="grp">${esc(g)}</p><ul class="list">${its.map(s.spirits?spirit:item).join("")}</ul>`).join("");
     const n=S[(cur+1)%S.length];
     view.innerHTML=`<div class="fade">${head}<p class="count" id="listtop">${count(s)} món</p>${body}<button type="button" class="next" id="next"><span><small>Tiếp theo</small>${esc(n.t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="note">Giá tính theo VND, chưa gồm 5% phí phục vụ và thuế.</p></div>`;
