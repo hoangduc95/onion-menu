@@ -56,8 +56,14 @@ main{padding-block:16px 8px;touch-action:pan-y}
 .ban{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:#e9dfcf;margin-bottom:6px}
 .ban img{display:block;width:100%;height:100%;object-fit:cover}
 .ban{cursor:pointer}
-.ban img{transition:transform .4s ease}
-@media(hover:hover){.ban:hover img{transform:scale(1.03)}}
+.ban .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14) translate(var(--dx,0),var(--dy,0));transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 0s linear 1.8s;will-change:opacity,transform}
+.ban .sl.on{opacity:1;transform:scale(1) translate(0,0);transition:opacity 1.8s cubic-bezier(.4,0,.2,1),transform 7.5s cubic-bezier(.25,.1,.25,1)}
+.ban .sl.solo{opacity:1;animation:kb 14s ease-in-out infinite alternate;transition:none}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
+.ban .dots{position:absolute;top:14px;right:16px;display:flex;gap:6px;z-index:2}
+.ban .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:all .6s}
+.ban .dots i.on{width:18px;border-radius:3px;background:var(--gold-hi)}
+@media(prefers-reduced-motion:reduce){.ban .sl,.ban .sl.on,.ban .sl.solo{animation:none;transition:opacity .01s;transform:none}}
 .hint{display:inline-flex;align-items:center;gap:4px;flex:none;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);font:600 13px Montserrat,system-ui,sans-serif;color:#fff;white-space:nowrap}
 .hint svg{width:16px;height:16px}
 .ban h2{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:absolute;left:0;right:0;bottom:0;margin:0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(6,18,38,.82));color:#fff;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(26px,7vw,32px);line-height:1.1}
@@ -70,11 +76,20 @@ main{padding-block:16px 8px;touch-action:pan-y}
 .pr{flex:none;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .vn{margin:2px 0 0;font-size:14px;color:var(--ink)}
 .ds{margin:3px 0 0;font-size:13px;color:var(--soft);font-style:italic}
-.it.pick{display:flex;gap:12px;align-items:flex-start;margin:6px -12px;padding:14px 12px;border-radius:14px;border-bottom:0;background:linear-gradient(100deg,#fbf1dc 0%,#fdf8ee 60%,rgba(253,248,238,0) 100%);box-shadow:inset 3px 0 0 var(--gold)}
+.it.hasth{display:flex;gap:12px;align-items:flex-start}
+.it.pick{margin:6px -12px;padding:14px 12px;border-radius:14px;border-bottom:0;background:linear-gradient(100deg,#fbf1dc 0%,#fdf8ee 60%,rgba(253,248,238,0) 100%);box-shadow:inset 3px 0 0 var(--gold)}
 .bd{flex:1;min-width:0}
-.th{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--gold),0 4px 10px -6px rgba(10,31,63,.5)}
-.th-i{display:grid;place-items:center;background:var(--navy);color:var(--gold-hi)}
-.th-i svg{width:22px;height:22px}
+.th{position:relative;width:64px;height:64px;flex:none;padding:0;border:0;border-radius:12px;overflow:hidden;background:#e9dfcf;cursor:zoom-in;box-shadow:0 4px 12px -6px rgba(10,31,63,.45)}
+.th img{display:block;width:100%;height:100%;object-fit:cover}
+.th .zm{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;background:rgba(10,31,63,.6);color:#fff}
+.th .zm svg{width:11px;height:11px}
+.th-i{display:grid;place-items:center;background:var(--navy);color:var(--gold-hi);cursor:default}
+.th-i svg{width:24px;height:24px}
+.lb{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));background:rgba(6,14,28,.92);animation:fd .18s ease-out}
+.lb img{max-width:min(100%,560px);max-height:calc(100dvh - 140px);border-radius:16px;object-fit:contain;box-shadow:0 20px 50px -20px #000}
+.lb p{margin:0;display:flex;gap:14px;align-items:baseline;color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:20px;text-align:center}
+.lb p b{font:600 15px Montserrat,system-ui,sans-serif;color:var(--gold-hi)}
+.lb .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .cp{display:inline-flex;align-items:center;gap:4px;margin:3px 0 1px;font:600 12px Montserrat,system-ui,sans-serif;color:#a77d2c}
 .cp svg{width:12px;height:12px}
 .veg{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;border:1px solid #9bb38a;color:#4f6b3e;font:600 11px Montserrat,system-ui,sans-serif;vertical-align:3px;font-style:normal}
@@ -129,28 +144,36 @@ main{padding-block:16px 8px;touch-action:pan-y}
 <script>
 {
   const S=[
-  {id:"khai-vi",g:"food",t:"Khai vị",img:"khai-vi",items:[
+  {id:"khai-vi",g:"food",t:"Khai vị",img:"khai-vi",rot:["goi-cuon","bao"],items:[
     ["Shrimp and Green Mango Spring Rolls","Gỏi cuốn tôm xoài","Shrimp, Green Mango, Carrot, Fresh Herbs, Rice Paper",155],
     ["Hanoi Fried Spring Rolls","Nem rán Hà Nội","Pork, Shiitake Mushrooms, Wood Ear Mushrooms, Vegetables",155],
     ["Classic Tomato Bruschetta","Bánh mì nướng kiểu Ý","Toasted Bread, Garlic, Fresh Tomatoes, Olive Oil, Red Onion, Parsley",120,1],
     ["Signature Bang Bang Chicken Bao","Bánh bao kẹp gà xé sốt Bang Bang","Steamed Bun, Slow-Cooked Chicken, Pickled Shallots, Parmesan Cheese",165,0,1],
     ["Salmon and Avocado Tartare","Tartare bơ cá hồi","Salmon, Avocado, Olives, Citrus Dressing",175]]},
-  {id:"sup",g:"food",t:"Súp",img:"sup",items:[
+  {id:"sup",g:"food",t:"Súp",img:"sup",rot:["tom-yum"],items:[
     ["Creamy Pumpkin Soup","Súp bí đỏ với kem tươi","Pumpkin, Fresh Cream, Crispy Croutons",140],
     ["Chicken, Sweet Corn & Mushroom Soup","Súp gà ngô nấm","Chicken, Sweet Corn, Fresh Shiitake Mushrooms",140],
     ["Tom Yum Goong Soup","Súp Tom Yum Goong","Tiger Shrimp, Wild Mushrooms, Galangal, Lemongrass, Chili, Kaffir Lime Leaves",155,0,1]]},
-  {id:"salad",g:"food",t:"Salad",img:"salad",items:[
+  {id:"salad",g:"food",t:"Salad",img:"salad",rot:["burrata","garden-salad"],items:[
     ["Soleil Organic Garden Salad","Salad rau hữu cơ Soleil","Garden Greens, Vinaigrette Dressing",160,1,1],
     ["Green Mango Salad with Chicken","Gỏi xoài xanh gà áp chảo","Green Mango, Pan-Seared Chicken, Fresh Herbs, Kumquat Fish Sauce Dressing",170],
     ["Pomelo and Black Tiger Shrimp Salad","Gỏi bưởi tôm sú","Fresh Pomelo, Boiled Shrimp, Fresh Herbs, Kumquat Fish Sauce Dressing",180],
     ["Classic Chicken Caesar Salad","Salad Caesar gà cổ điển","Romaine Lettuce, Sous Vide Chicken, Crispy Bacon, Croutons, Parmesan Cheese, Caesar Dressing",175],
     ["Tropical Burrata Salad","Salad phô mai Burrata nhiệt đới","Burrata Cheese, Cherry Tomatoes, Cat Chu Mango, Passion Fruit Dressing",215]]},
-  {id:"mon-au",g:"food",t:"Món chính Âu",img:"mon-au",items:[
+  {id:"mon-au",g:"food",t:"Món chính Âu",img:"mon-au",rot:["bo-uc"],items:[
     ["Grilled Australian Beef Tenderloin","Thăn nội bò Úc nướng","Australian Beef Tenderloin, Mashed Potatoes, Organic Vegetables, Red Wine Sauce / Wild Pepper Sauce",525,0,1],
     ["Grilled Norwegian Salmon","Cá hồi Na Uy nướng","Norwegian Salmon, Mashed Potatoes, Organic Vegetables, Passion Fruit Sauce / Orange Sauce",450],
     ["Spaghetti Bolognese","Mì Ý sốt bò bằm","Spaghetti, Minced Beef, Tomato, Carrot, Onion, Red Wine, Parmesan Cheese",210],
     ["Spaghetti Carbonara","Mì Ý sốt kem thịt xông khói","Spaghetti, Crispy Bacon, Onion, Cream, Mushrooms, Egg, Parmesan Cheese",210]]},
-  {id:"mon-viet",g:"food",t:"Hương vị Việt",img:"mon-viet",items:[
+  {id:"mon-nhe",g:"food",t:"Món nhẹ & Sandwich",img:"mon-nhe",rot:["cold-cuts","ga-vien"],items:[
+    ["Classic Beef Burger","Burger bò cổ điển","Beef Patty, Burger Bun, Tomato, Pickles, Fried Egg, Cheese",220],
+    ["Onion Club Sandwich","Bánh mì kẹp Club Sandwich","Toasted Bread, Chicken Breast, Crispy Bacon, Fried Egg, Tomato, Cucumber",185],
+    ["Beef Nachos","Bánh Nachos bò phô mai","Tortilla Chips, Minced Beef, Tomato, Melted Cheese",190],
+    ["Crispy Chicken Nuggets","Gà viên chiên giòn","Breaded Chicken Breast, Dipping Sauce",165],
+    ["French Fries","Khoai tây chiên","Crispy Potato Sticks, Sea Salt",95,1],
+    ["Assorted Olives","Ô liu tổng hợp","Green Olives, Black Olives",105,1],
+    ["Cold Cuts and Cheese Platter","Đĩa thịt nguội và phô mai tổng hợp","Camembert, Mozzarella, Cheddar, Salami, Cured Pork, Ham, Green & Black Olives, Apple",420,0,1]]},
+  {id:"mon-viet",g:"food",t:"Hương vị Việt",img:"mon-viet",rot:["cha-ca","bun-cha"],items:[
     ["Five-Spice Grilled Chicken","Gà nướng ngũ vị","Five-Spice Marinated Chicken, Steamed Rice, Seasonal Vegetables",250],
     ["Hanoi Turmeric Grilled Fish","Chả cá Hà Nội","Turmeric Catfish, Dill, Scallions, Rice Vermicelli, Roasted Peanuts, Fresh Herbs",275,0,1],
     ["Traditional Bun Cha Hanoi Signature","Bún chả Hà Nội truyền thống","Grilled Pork Belly, Minced Pork Patties, Phu Do Rice Vermicelli, Pickled Papaya, Fresh Herbs",225],
@@ -159,15 +182,7 @@ main{padding-block:16px 8px;touch-action:pan-y}
     ["Wok-Fried Pho (Beef or Chicken)","Phở xào bò hoặc gà","Stir-Fried Flat Rice Noodles, Beef or Chicken, Seasonal Greens",185],
     ["Shrimp and Pineapple Fried Rice","Cơm rang tôm dứa","Jasmine Rice, Fresh Shrimp, Pineapple, Scallions",210],
     ["Vegetarian Fried Rice","Cơm rang chay","Jasmine Rice, Seasonal Vegetables",145,1]]},
-  {id:"mon-nhe",g:"food",t:"Món nhẹ & Sandwich",img:"mon-nhe",items:[
-    ["Classic Beef Burger","Burger bò cổ điển","Beef Patty, Burger Bun, Tomato, Pickles, Fried Egg, Cheese",220],
-    ["Onion Club Sandwich","Bánh mì kẹp Club Sandwich","Toasted Bread, Chicken Breast, Crispy Bacon, Fried Egg, Tomato, Cucumber",185],
-    ["Beef Nachos","Bánh Nachos bò phô mai","Tortilla Chips, Minced Beef, Tomato, Melted Cheese",190],
-    ["Crispy Chicken Nuggets","Gà viên chiên giòn","Breaded Chicken Breast, Dipping Sauce",165],
-    ["French Fries","Khoai tây chiên","Crispy Potato Sticks, Sea Salt",95,1],
-    ["Assorted Olives","Ô liu tổng hợp","Green Olives, Black Olives",105,1],
-    ["Cold Cuts and Cheese Platter","Đĩa thịt nguội và phô mai tổng hợp","Camembert, Mozzarella, Cheddar, Salami, Cured Pork, Ham, Green & Black Olives, Apple",420,0,1]]},
-  {id:"trang-mieng",g:"food",t:"Tráng miệng",img:"trang-mieng",items:[
+  {id:"trang-mieng",g:"food",t:"Tráng miệng",img:"trang-mieng",rot:["lava","chuoi-dot"],items:[
     ["Seasonal Fresh Fruit Platter","Hoa quả theo mùa","Assorted Local Seasonal Fruits",165,1],
     ["Chocolate Pistachio Lava Cake with Ice Cream","Bánh sô-cô-la tan chảy hạt dẻ cười kèm kem","Dark Chocolate, Pistachio, Ice Cream",165,0,1],
     ["Green Sticky Rice with Cat Chu Mango","Xôi cốm làng Vòng xoài cát chu","Vong Village Young Green Sticky Rice, Cat Chu Mango, Coconut Milk",155,1],
@@ -214,7 +229,10 @@ main{padding-block:16px 8px;touch-action:pan-y}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const k=n=>(n*1000).toLocaleString("vi-VN");
   const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="currentColor"/></svg>';
-  const item=([nm,vn,ds,p,v,c],img)=>`<li class="it${c?' pick':''}">${c===1&&typeof img==="string"?`<img class="th" src="img/${img}-sq.jpg" alt="" width="52" height="52" loading="lazy">`:c===2?`<span class="th th-i">${star}</span>`:''}<div class="bd"><div class="row"><span class="nm">${esc(nm)}${v?'<span class="veg">Chay</span>':''}</span><span class="pr">${k(p)}</span></div>${c?`<p class="cp">${star}${c===2?'Bán chạy nhất':'Được yêu thích'}</p>`:''}${vn?`<p class="vn">${esc(vn)}</p>`:''}${ds?`<p class="ds">${esc(ds)}</p>`:''}</div></li>`;
+  const P={"Gỏi cuốn tôm xoài":"goi-cuon","Bánh bao kẹp gà xé sốt Bang Bang":"bao","Salad rau hữu cơ Soleil":"garden-salad","Salad phô mai Burrata nhiệt đới":"burrata","Thăn nội bò Úc nướng":"bo-uc","Chả cá Hà Nội":"cha-ca","Bún chả Hà Nội truyền thống":"bun-cha","Súp Tom Yum Goong":"tom-yum","Gà viên chiên giòn":"ga-vien","Đĩa thịt nguội và phô mai tổng hợp":"cold-cuts","Bánh sô-cô-la tan chảy hạt dẻ cười kèm kem":"lava","Xôi cốm làng Vòng xoài cát chu":"xoi-com","Chuối đốt rượu kèm kem vani":"chuoi-dot"};
+  const ph=it=>P[it[1]];
+  const rank=it=>it[5]?2:ph(it)?1:0;
+  const item=(it)=>{const [nm,vn,ds,p,v,c]=it,f=ph(it),t1=vn||nm;return `<li class="it${c?' pick':''}${f||c===2?' hasth':''}">${f?`<button type="button" class="th" data-ph="${f}" data-t="${esc(t1)}" data-p="${k(p)}" aria-label="Xem ảnh ${esc(t1)}"><img src="img/d/${f}-t.jpg" alt="" width="64" height="64" loading="lazy"><span class="zm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>`:c===2?`<span class="th th-i">${star}</span>`:''}<div class="bd"><div class="row"><span class="nm">${esc(t1)}${v?'<span class="veg">Chay</span>':''}</span><span class="pr">${k(p)}</span></div>${c?`<p class="cp">${star}${c===2?'Bán chạy nhất':'Được yêu thích'}</p>`:''}${vn?`<p class="vn">${esc(nm)}</p>`:''}${ds?`<p class="ds">${esc(ds)}</p>`:''}</div></li>`;};
   const spirit=([nm,a,b])=>`<li class="it"><div class="row"><span class="nm">${esc(nm)}</span>${b?`<span class="sb"><span><small>Shot</small>${k(a)}</span><span><small>Chai</small>${k(b)}</span></span>`:`<span class="pr">${k(a)}</span>`}</div></li>`;
   const view=document.getElementById("view"),chips=document.getElementById("chips");
   const segs=[...document.querySelectorAll(".seg button")];
@@ -226,13 +244,15 @@ main{padding-block:16px 8px;touch-action:pan-y}
     chips.innerHTML=S.map((x,j)=>x.g===s.g?`<button type="button" role="tab" class="chip" data-i="${j}" aria-selected="${j===cur}">${esc(x.t)}</button>`:"").join("");
     const on=chips.querySelector('[aria-selected="true"]');if(on){const c=chips.getBoundingClientRect(),r=on.getBoundingClientRect();const t=chips.scrollLeft+(r.left-c.left)-(c.width-r.width)/2;chips.scrollTo({left:Math.max(0,t),behavior:"instant"});}
     arrows();
-    const head=s.img?`<div class="ban" role="button" tabindex="0" aria-label="Xem các món ${esc(s.t)}"><img src="img/${s.img}-sq.jpg" alt="" width="1080" height="1080"><h2>${esc(s.t)}<span class="hint">Xem ${count(s)} món<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2></div>`:`<h2 class="plain">${esc(s.t)}</h2>`;
+    const head=s.img?`<div class="ban" role="button" tabindex="0" aria-label="Xem các món ${esc(s.t)}">${(s.rot?s.rot.map(r=>`img/b/x-${r}.jpg`):[`img/${s.img}-sq.jpg`]).map((src,j,a)=>`<img class="sl${a.length<2?' solo':j?'':' on'}" style="--dx:${['-3%','3%','0%'][j%3]};--dy:${['2%','-2%','3%'][j%3]}" src="${src}" alt="" width="800" height="800"${j?' loading="lazy"':''}>`).join("")}${s.rot&&s.rot.length>1?`<span class="dots">${s.rot.map((_,j)=>`<i${j?'':' class="on"'}></i>`).join("")}</span>`:''}<h2>${esc(s.t)}<span class="hint">Xem ${count(s)} món<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h2></div>`:`<h2 class="plain">${esc(s.t)}</h2>`;
     let body="";
-    if(s.items)body=`<ul class="list">${[...s.items].sort((a,b)=>(b[5]?1:0)-(a[5]?1:0)).map(it=>item(it,s.img)).join("")}</ul>`;
-    else body=s.groups.map(([g,its])=>`<p class="grp">${esc(g)}</p><ul class="list">${its.map(s.spirits?spirit:item).join("")}</ul>`).join("");
+    if(s.items)body=`<ul class="list">${[...s.items].sort((a,b)=>rank(b)-rank(a)).map(item).join("")}</ul>`;
+    else body=s.groups.map(([g,its])=>`<p class="grp">${esc(g)}</p><ul class="list">${its.map(it=>s.spirits?spirit(it):item(it)).join("")}</ul>`).join("");
     const n=S[(cur+1)%S.length];
     view.innerHTML=`<div class="fade">${head}<p class="count" id="listtop">${count(s)} món</p>${body}<button type="button" class="next" id="next"><span><small>Tiếp theo</small>${esc(n.t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p class="note">Giá tính theo VND, chưa gồm 5% phí phục vụ và thuế.</p></div>`;
     document.getElementById("next").onclick=()=>go(cur+1);
+    clearInterval(window.__rt);const sls=[...view.querySelectorAll(".ban .sl")],dts=[...view.querySelectorAll(".ban .dots i")];
+    if(sls.length>1&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let k=0;window.__rt=setInterval(()=>{const n=(k+1)%sls.length;sls[n].classList.add("on");dts[n]&&dts[n].classList.add("on");sls[k].classList.remove("on");dts[k]&&dts[k].classList.remove("on");k=n;},5200);}
     const ban=view.querySelector(".ban");
     if(ban){const toList=()=>{const nav=document.querySelector(".nav");const y=document.getElementById("listtop").getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8;window.scrollTo({top:y,behavior:"smooth"});};ban.onclick=toList;ban.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toList();}};}
     if(scroll){const hero=document.querySelector(".hero");const y=Math.round(hero.getBoundingClientRect().bottom+window.scrollY);if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:"smooth"});}
@@ -247,6 +267,7 @@ main{padding-block:16px 8px;touch-action:pan-y}
   chips.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&chips.scrollWidth>chips.clientWidth){e.preventDefault();chips.scrollLeft+=e.deltaY;}},{passive:false});
   window.addEventListener("resize",arrows);
   segs.forEach(b=>b.addEventListener("click",()=>{const j=S.findIndex(x=>x.g===b.dataset.g);if(S[cur].g!==b.dataset.g)go(j);}));
+  view.addEventListener("click",e=>{const b=e.target.closest(".th[data-ph]");if(!b)return;const d=document.createElement("div");d.className="lb";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML=`<button type="button" class="x" aria-label="Đóng">×</button><img src="img/d/${b.dataset.ph}.jpg" alt="${b.dataset.t}"><p>${b.dataset.t}<b>${b.dataset.p}</b></p>`;const close=()=>{d.remove();document.removeEventListener("keydown",kd);b.focus();};const kd=e=>{if(e.key==="Escape")close();};d.onclick=close;document.addEventListener("keydown",kd);document.body.appendChild(d);d.querySelector(".x").focus();});
   let sx=0,sy=0;
   view.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   view.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));},{passive:true});
