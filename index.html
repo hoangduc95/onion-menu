@@ -213,7 +213,11 @@ function sched(){while(nt<A.currentTime+.25){var n=M[idx];if(n[0])bell(nt,n[0],.
 function start(){if(!A){A=new (window.AudioContext||window.webkitAudioContext)();G=A.createGain();G.gain.value=.55;var lp=A.createBiquadFilter();lp.type="lowpass";lp.frequency.value=5200;G.connect(lp);lp.connect(A.destination);}
  A.resume();G.gain.cancelScheduledValues(A.currentTime);G.gain.setValueAtTime(.55,A.currentTime);nt=bt=A.currentTime+.08;idx=0;bi=0;tm=setInterval(sched,60);on=true;b.setAttribute("aria-pressed","true");b.setAttribute("aria-label","Tắt nhạc");}
 function stop(){clearInterval(tm);if(A){G.gain.setTargetAtTime(0,A.currentTime,.08);}on=false;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Bật nhạc Giáng sinh");}
-b.addEventListener("click",function(e){e.stopPropagation();on?stop():start();});
+var touched=false;
+b.addEventListener("click",function(e){e.stopPropagation();touched=true;on?stop():start();});
+/* Bật nhạc ở lần chạm đầu tiên vào trang (trình duyệt không cho tự phát khi chưa chạm) */
+function first(e){if(touched||e.target.closest&&e.target.closest("#mus"))return;touched=true;["pointerup","touchend","click","keydown"].forEach(function(t){document.removeEventListener(t,first,true);});if(!on)try{start();}catch(_){}}
+["pointerup","touchend","click","keydown"].forEach(function(t){document.addEventListener(t,first,true);});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop();});
 })();
 </script>
