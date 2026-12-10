@@ -2,6 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T0CFHKFW3T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-T0CFHKFW3T");</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>O'Nion Menu 2026</title>
 <meta name="description" content="Thực đơn À la carte 2026 của O'Nion Restaurant – 211 Hàng Bông, tầng 1 Soleil Boutique Hotel, Hoàn Kiếm, Hà Nội. Đặt bàn: 024 3719 1555.">
@@ -185,6 +188,7 @@ main{padding-block:16px 8px;touch-action:pan-y}
   </div>
 </div>
 
+<script>window.track=function(n,p){try{if(window.gtag)gtag("event",n,p||{});}catch(e){}};document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(h.indexOf("tel:")===0)track("click_call");else if(h.indexOf("google.com/maps")>-1)track("click_directions");else if(h.indexOf("soleilboutiquehotel.com")>-1)track("click_soleil");});</script>
 <script>
 (function(){if(new Date()>=new Date(2027,0,2))return;document.documentElement.classList.add("xmas");
 var c=document.getElementById("snow");if(!c)return;var x=c.getContext("2d"),h=c.parentNode,W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),F=[];
@@ -214,9 +218,9 @@ function start(){if(!A){A=new (window.AudioContext||window.webkitAudioContext)()
  A.resume();G.gain.cancelScheduledValues(A.currentTime);G.gain.setValueAtTime(.55,A.currentTime);nt=bt=A.currentTime+.08;idx=0;bi=0;tm=setInterval(sched,60);on=true;b.setAttribute("aria-pressed","true");b.setAttribute("aria-label","Tắt nhạc");}
 function stop(){clearInterval(tm);if(A){G.gain.setTargetAtTime(0,A.currentTime,.08);}on=false;b.setAttribute("aria-pressed","false");b.setAttribute("aria-label","Bật nhạc Giáng sinh");}
 var touched=false;
-b.addEventListener("click",function(e){e.stopPropagation();touched=true;on?stop():start();});
+b.addEventListener("click",function(e){e.stopPropagation();touched=true;on?stop():start();if(on)track("music_on");});
 /* Bật nhạc ở lần chạm đầu tiên vào trang (trình duyệt không cho tự phát khi chưa chạm) */
-function first(e){if(touched||e.target.closest&&e.target.closest("#mus"))return;touched=true;["pointerup","touchend","click","keydown"].forEach(function(t){document.removeEventListener(t,first,true);});if(!on)try{start();}catch(_){}}
+function first(e){if(touched||e.target.closest&&e.target.closest("#mus"))return;touched=true;["pointerup","touchend","click","keydown"].forEach(function(t){document.removeEventListener(t,first,true);});if(!on)try{start();track("music_auto");}catch(_){}}
 ["pointerup","touchend","click","keydown"].forEach(function(t){document.addEventListener(t,first,true);});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&on)stop();});
 })();
@@ -330,6 +334,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&on)s
   let cur=0;
   const count=s=>s.items?s.items.length:s.groups.reduce((n,g)=>n+g[1].length,0);
   function render(i,scroll){
+    setTimeout(()=>track("view_section",{section:S[cur].id}),0);
     cur=(i+S.length)%S.length;const s=S[cur];
     segs.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.g===s.g)));
     chips.innerHTML=S.map((x,j)=>x.g===s.g?`<button type="button" role="tab" class="chip${x.fest?' fest':''}" data-i="${j}" aria-selected="${j===cur}">${esc(x.t)}</button>`:"").join("");
@@ -358,7 +363,7 @@ document.addEventListener("visibilitychange",function(){if(document.hidden&&on)s
   chips.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&chips.scrollWidth>chips.clientWidth){e.preventDefault();chips.scrollLeft+=e.deltaY;}},{passive:false});
   window.addEventListener("resize",arrows);
   segs.forEach(b=>b.addEventListener("click",()=>{const j=S.findIndex(x=>x.g===b.dataset.g);if(S[cur].g!==b.dataset.g)go(j);}));
-  view.addEventListener("click",e=>{const b=e.target.closest(".th[data-ph]");if(!b)return;const d=document.createElement("div");d.className="lb";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML=`<button type="button" class="x" aria-label="Đóng">×</button><img src="img/d/${b.dataset.ph}.jpg" alt="${b.dataset.t}"><p>${b.dataset.t}<b>${b.dataset.p}</b></p>`;const close=()=>{d.remove();document.removeEventListener("keydown",kd);b.focus();};const kd=e=>{if(e.key==="Escape")close();};d.onclick=close;document.addEventListener("keydown",kd);document.body.appendChild(d);d.querySelector(".x").focus();});
+  view.addEventListener("click",e=>{const b=e.target.closest(".th[data-ph]");if(!b)return;track("view_photo",{dish:b.dataset.ph});const d=document.createElement("div");d.className="lb";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML=`<button type="button" class="x" aria-label="Đóng">×</button><img src="img/d/${b.dataset.ph}.jpg" alt="${b.dataset.t}"><p>${b.dataset.t}<b>${b.dataset.p}</b></p>`;const close=()=>{d.remove();document.removeEventListener("keydown",kd);b.focus();};const kd=e=>{if(e.key==="Escape")close();};d.onclick=close;document.addEventListener("keydown",kd);document.body.appendChild(d);d.querySelector(".x").focus();});
   let sx=0,sy=0;
   view.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
   view.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(cur+(dx<0?1:-1));},{passive:true});
